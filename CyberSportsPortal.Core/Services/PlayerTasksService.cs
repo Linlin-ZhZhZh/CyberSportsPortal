@@ -1,5 +1,6 @@
 ﻿using CyberSportsPortal.Data.Model.Views;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace CyberSportsPortal.Core.Services;
 
@@ -23,7 +24,7 @@ public class PlayerTasksService
         {
             string playerFullName = player.CombinedName;
 
-            if (playerFullName.Contains(filter))
+            if (playerFullName.Contains(filter) && !result.Any(p => p.Id == player.Id))
             {
                 result.Add(player);
             }
